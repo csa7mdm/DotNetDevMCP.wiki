@@ -1,6 +1,6 @@
 # Tools reference
 
-Generated from the server's own `tools/list` (0.3.0). 37 tools are on by default; the git and monitoring groups are opt-in with `--enable git,monitoring` (53 tools).
+Generated from the server's own `tools/list` (0.3.2). 37 tools are on by default; the git and monitoring groups are opt-in with `--enable git,monitoring` (53 tools).
 
 Your agent sees each tool's full description and parameters; this page is the quick map.
 

@@ -52,7 +52,7 @@ Code-intelligence and affected-test tools need a loaded solution. Ask the agent 
 - **An edit reformatted my file.** Edit tools format only the lines they change, following your `.editorconfig`. If more
   changed, it's a bug: please report it.
 
-## `--clean-env` and rejected values (0.3.2+)
+## `--clean-env` and rejected values
 
 - **A build or restore fails only with `--clean-env`.** Something it needs lives in an environment variable that isn't on the
   allow-list (a private feed token not named `NUGET_*`, or any other variable your build reads). Rename it to an allowed

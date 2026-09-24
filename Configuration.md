@@ -11,7 +11,7 @@ dotnet dnx DotNetDevMCP --yes -- --load-solution MyApp.sln --enable git
 | `--load-solution <path>` | - | Load a `.sln` or `.slnx` at startup, so the agent doesn't need `SharpTool_LoadSolution` first |
 | `--build-configuration <Debug\|Release>` | - | Configuration used when loading the solution |
 | `--enable <groups>` | none | Turn on optional tool groups: `git` (10 tools), `monitoring` (6). Comma-separated or repeated: `--enable git,monitoring` |
-| `--clean-env` *(0.3.2+)* | off | Start `dotnet` and `git` with a minimal environment (PATH, temp and profile folders, `DOTNET_*`, `NUGET_*`, `MSBUILD*` and the like) instead of inheriting yours, so tokens, API keys and cloud credentials in environment variables aren't passed on. Not a sandbox: see [[Security]] |
+| `--clean-env` | off | Start `dotnet` and `git` with a minimal environment (PATH, temp and profile folders, `DOTNET_*`, `NUGET_*`, `MSBUILD*` and the like) instead of inheriting yours, so tokens, API keys and cloud credentials in environment variables aren't passed on. Not a sandbox: see [[Security]] |
 | `--git-commit-edits` | off | Edit tools create a `sharptools/<timestamp>` branch and commit each change; enables `SharpTool_Undo` |
 | `--http` | off | Serve Streamable HTTP instead of stdio |
 | `--port <n>` | 3001 | Port for `--http` |

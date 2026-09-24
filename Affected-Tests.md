@@ -22,7 +22,8 @@ sequenceDiagram
     alt finished, and at most maxSelectedFraction of all tests
         Tool->>CLI: one run per test project, filtered to those tests
     else out of budget, or too many tests
-        Tool->>CLI: the whole solution
+        Tool->>Tool: which test projects reference the changed projects?
+        Tool->>CLI: only those test projects (or the whole solution if that's all of them)
     end
     CLI-->>Tool: TRX results
     Tool-->>Agent: results, the reason for each selected test (via), and what was run
@@ -37,14 +38,19 @@ sequenceDiagram
 4. **Test methods**: members with `[Fact]`, `[Theory]`, `[Test]`, `[TestCase]`, `[TestCaseSource]`, `[TestMethod]` or
    `[DataTestMethod]`.
 
-## When it runs everything instead
+## When it doesn't filter by test name
 
-| Situation | Why | What you see |
+| Situation | Why | What runs |
 |---|---|---|
-| The walk didn't finish within `maxSelectionSeconds` (10) | The change touches code nearly everything depends on; tracing it costs more than running all tests | `selectionComplete: false` |
-| The selection is more than `maxSelectedFraction` (20%) of all test methods | A filtered run that large is no faster than the full suite (measured on Polly) | `ranWholeSolution: true` |
+| The walk didn't finish within `maxSelectionSeconds` (10) | The change touches code nearly everything depends on; tracing it costs more than running tests | The test projects that reference the changed projects |
+| The selection is more than `maxSelectedFraction` (20%) of all test methods | A filtered run that large is no faster than running those projects whole (measured on Polly) | Same |
+| Every test project is reachable | Nothing to narrow | The whole solution, in one run |
 
-In both cases the response has a `note` that says so. A partial selection is never presented as complete.
+The response says what ran and why: `ranScope` is `selection`, `projects` or `solution`, `testProjectsRun` lists the projects,
+and `note` explains the reason. A partial selection is never presented as complete. The project step follows project
+references only: a test project that uses the changed code through a NuGet package reference isn't found. On a solution
+where every test project uses the changed library (Polly and `Polly.Core`), this still runs everything; it narrows when
+modules are independent.
 
 ## Parameters
 
