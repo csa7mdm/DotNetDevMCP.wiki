@@ -1,0 +1,1 @@
+Found something wrong on this page? Edit it, or [open an issue](https://github.com/csa7mdm/DotNetDevMCP/issues/new/choose). Questions: [Discussions](https://github.com/csa7mdm/DotNetDevMCP/discussions). MIT licensed.
