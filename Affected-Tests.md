@@ -44,6 +44,8 @@ sequenceDiagram
 |---|---|---|
 | The walk didn't finish within `maxSelectionSeconds` (10) | The change touches code nearly everything depends on; tracing it costs more than running tests | The test projects that reference the changed projects |
 | The selection is more than `maxSelectedFraction` (20%) of all test methods | A filtered run that large is no faster than running those projects whole (measured on Polly) | Same |
+| A changed file isn't compiled C# (`.csproj`, `.razor`, `appsettings.json`, resources, a deleted `.cs` file) | The reference walk can't see it, but it can still break tests | The test projects that reference the project folder holding it; the file is listed in `untracedFiles` |
+| A build-wide file changed (`.props`, `.targets`, `global.json`, `nuget.config`, `.editorconfig`) | It can affect every project | The whole solution |
 | Every test project is reachable | Nothing to narrow | The whole solution, in one run |
 
 The response says what ran and why: `ranScope` is `selection`, `projects` or `solution`, `testProjectsRun` lists the projects,
@@ -71,6 +73,9 @@ modules are independent.
 - **Reflection** (`Activator.CreateInstance`, `GetMethod`, `BindingFlags`), **string-keyed lookups**, and **DI by
   convention** (assembly scanning). A test that reaches your code only that way won't be selected. On Polly this was the
   one miss out of 112 broken tests.
+- **Documentation and files outside every project** (`*.md`, images, CI workflows) are ignored: they can't break a test.
+- Calls through an **interface or base class** *are* followed: changing `OrderService.Submit` selects a test that only calls
+  `IOrderService.Submit`.
 - **Hanging tests** are killed after `timeoutSeconds` and reported by module, not by test name (VSTest runs do name the test).
 - **The first selection of a session** on busy code can hit the time budget and run everything; Roslyn caches what it
   learned, so the same selection is fast the next time.
